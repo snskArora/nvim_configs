@@ -3,6 +3,8 @@
 ## To install
 - Linux
 ```git clone https://github.com/sunny-1651/nvim_configs ~/.config/nvim```
+- macOS (Neovim 0.10.0, this branch): see [wiki.md](./wiki.md#macos-setup)
+```git clone -b mac https://github.com/sunny-1651/nvim_configs ~/.config/nvim```
 - Windows
 ```git clone https://github.com/sunny-1651/nvim_configs "$env:LOCALAPPDATA\nvim```
 
@@ -36,7 +38,7 @@ Copy the [pycodestyle](./pycodestyle) file to `XDG_CONFIG_HOME/pycodestyle` whic
 ## workspaces.nvim integration (this config)
 
 workspaces.nvim is loaded from
-`~/github/workspaces.nvim` (`lua/sunny/plugins/workspaces.lua`). Keys are listed
+GitHub at a pinned commit (`lua/sunny/plugins/workspaces.lua`). Keys are listed
 in [KEYBINDINGS.md](./KEYBINDINGS.md). These pieces live in this config, not
 in the plugin:
 

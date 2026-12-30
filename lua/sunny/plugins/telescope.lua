@@ -1,13 +1,13 @@
 return {
   "nvim-telescope/telescope.nvim",
-  branch = "master",
+  commit = "84b9ba066d1860f7a586ce9cd732fd6c4f77d1d9", -- v0.1.9, newer needs nvim 0.10.4+
   dependencies = {
     "nvim-lua/plenary.nvim",
-    { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+    { "nvim-telescope/telescope-fzf-native.nvim", commit = "b25b749b9db64d375d782094e2b9dce53ad53a40", build = "make" },
     "nvim-tree/nvim-web-devicons",
-    "folke/todo-comments.nvim",
-    "BurntSushi/ripgrep",
-    "Sharkdp/fd",
+    { "folke/todo-comments.nvim", commit = "31e3c38ce9b29781e4422fc0322eb0a21f4e8668" },
+    { "BurntSushi/ripgrep", commit = "82313cf95849bfe425109ad9506a52154879b1b1" },
+    { "Sharkdp/fd", commit = "25461e5ce13dc12ff2a75993285a87e99b33db2d" },
   },
   config = function()
     local telescope = require("telescope")

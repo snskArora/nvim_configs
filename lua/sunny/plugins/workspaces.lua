@@ -1,7 +1,7 @@
--- workspaces.nvim: VS Code-style multi-root workspaces (local dev copy)
+-- workspaces.nvim: VS Code-style multi-root workspaces
 return {
-  dir = "~/github/workspaces.nvim",
-  name = "workspaces.nvim",
+  "snskArora/workspaces.nvim",
+  commit = "72abd2eb1144098264d0ab39ebdfd24119565e16",
   dependencies = { "nvim-telescope/telescope.nvim" },
   lazy = false, -- startup workspace picker hooks VimEnter
   -- Plugin defaults otherwise: sessions in stdpath("data")/workspaces/, startup

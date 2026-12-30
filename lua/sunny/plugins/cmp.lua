@@ -1,17 +1,18 @@
 return {
   "hrsh7th/nvim-cmp",
+  commit = "a1d504892f2bc56c2e79b65c6faded2fd21f3eca",
   event = "InsertEnter",
   dependencies = {
-    "hrsh7th/cmp-buffer", -- source for text in buffer
-    "hrsh7th/cmp-path", -- source for file system paths
+    { "hrsh7th/cmp-buffer", commit = "b74fab3656eea9de20a9b8116afa3cfc4ec09657" }, -- source for text in buffer
+    { "hrsh7th/cmp-path", commit = "c642487086dbd9a93160e1679a1327be111cbc25" }, -- source for file system paths
     {
       "L3MON4D3/LuaSnip",
-      version = "v2.*", 
+      commit = "642b0c595e11608b4c18219e93b88d7637af27bc",
       build = "make install_jsregexp",
     },
-    "saadparwaiz1/cmp_luasnip", -- for autocompletion
-    "rafamadriz/friendly-snippets", -- useful snippets
-    "onsails/lspkind.nvim", -- vs-code like pictograms
+    { "saadparwaiz1/cmp_luasnip", commit = "98d9cb5c2c38532bd9bdb481067b20fea8f32e90" }, -- for autocompletion
+    { "rafamadriz/friendly-snippets", commit = "6cd7280adead7f586db6fccbd15d2cac7e2188b9" }, -- useful snippets
+    { "onsails/lspkind.nvim", commit = "c7274c48137396526b59d86232eabcdc7fed8a32" }, -- vs-code like pictograms
   },
   config = function()
     local cmp = require("cmp")

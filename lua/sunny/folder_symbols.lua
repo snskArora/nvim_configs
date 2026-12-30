@@ -54,7 +54,7 @@ local function requester(folder, clients)
 
   local function cancel()
     for client, id in pairs(inflight) do
-      pcall(client.cancel_request, client, id)
+      pcall(client.cancel_request, id)
     end
     inflight = {}
   end
@@ -64,7 +64,7 @@ local function requester(folder, clients)
     local tx, rx = channel.oneshot()
     local pending, items, seen = #clients, {}, {}
     for _, client in ipairs(clients) do
-      local ok, id = client:request("workspace/symbol", { query = prompt }, function(err, result)
+      local ok, id = client.request("workspace/symbol", { query = prompt }, function(err, result)
         inflight[client] = nil
         if not err and result then
           for _, item in ipairs(vim.lsp.util.symbols_to_items(result, 0, client.offset_encoding)) do

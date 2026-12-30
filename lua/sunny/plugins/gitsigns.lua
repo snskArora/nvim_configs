@@ -1,5 +1,6 @@
 return {
   "lewis6991/gitsigns.nvim",
+  commit = "a462f416e2ce4744531c6256252dee99a7d34a83", -- v2.1.0, newer needs nvim 0.12
   lazy = false,
   config = function ()
     local gs = require("gitsigns")

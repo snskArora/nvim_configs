@@ -1,5 +1,6 @@
 return {
   "ThePrimeagen/harpoon",
+  commit = "87b1a3506211538f460786c23f98ec63ad9af4e5",
   branch = "harpoon2",
   dependencies = { "nvim-lua/plenary.nvim" },
   config = function ()

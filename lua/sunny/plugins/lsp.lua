@@ -1,11 +1,12 @@
 return {
   "neovim/nvim-lspconfig",
+  commit = "77d3fdfb3554632c7a3b101ded643d422de7626f", -- v2.3.0, newer needs nvim 0.11
   event = { "BufReadPre", "BufNewFile" },
   dependencies = {
-    "hrsh7th/cmp-nvim-lsp",
-    { "antosha417/nvim-lsp-file-operations", config = true },
-    { "folke/neodev.nvim", opts = {} },
-    "stevearc/conform.nvim",
+    { "hrsh7th/cmp-nvim-lsp", commit = "cbc7b02bb99fae35cb42f514762b89b5126651ef" },
+    { "antosha417/nvim-lsp-file-operations", commit = "b9c795d3973e8eec22706af14959bc60c579e771", config = true },
+    { "folke/neodev.nvim", commit = "46aa467dca16cf3dfe27098042402066d2ae242d", opts = {} },
+    { "stevearc/conform.nvim", commit = "619363c30309d29ffa631e67c8183f2a72caa373" },
   },
   config = function()
     require("conform").setup({
@@ -81,7 +82,9 @@ return {
       end
     end
 
-    vim.lsp.config("lua_ls", {
+    local lspconfig = require("lspconfig")
+
+    lspconfig.lua_ls.setup({
       capabilities = capabilities,
       on_attach = on_attach,
       settings = {
@@ -96,15 +99,12 @@ return {
       },
     })
 
-    vim.lsp.config("ts_ls", {
+    lspconfig.ts_ls.setup({
       capabilities = capabilities,
       on_attach = on_attach,
       filetypes = { "typescript", "typescriptreact", "typescript.tsx" },
       cmd = { "typescript-language-server", "--stdio" },
     })
-
-    vim.lsp.enable("lua_ls")
-    vim.lsp.enable("ts_ls")
 
     vim.api.nvim_create_autocmd("LspAttach", {
       callback = function(args)

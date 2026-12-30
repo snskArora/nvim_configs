@@ -1,5 +1,6 @@
 return {
   "nvim-tree/nvim-tree.lua",
+  commit = "07f541fcaa4a5ae019598240362449ab7e9812b3",
   dependencies = "nvim-tree/nvim-web-devicons",
   config = function()
     local nvimtree = require("nvim-tree")
